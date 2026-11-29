@@ -76,24 +76,11 @@ enum TipoLavagem {
     + getDuracaoMinutos(): int
 }
 
-enum StatusOrdemServico {
+enum StatusOrdem {
     AGUARDANDO
     EM_EXECUCAO
     CONCLUIDA
     CANCELADA
-}
-
-enum TipoAlimento {
-    SALGADO
-    SANDUICHE
-    CHOCOLATE
-}
-
-enum TipoBebida {
-    AGUA
-    REFRIGERANTE
-    SUCO
-    ENERGETICO
 }
 
 ' Núcleo do posto
@@ -135,13 +122,6 @@ abstract class UnidadeNegocio {
     + {abstract} calcularFaturamento(): BigDecimal
 }
 
-class LojaConveniencia extends UnidadeNegocio {
-    + LojaConveniencia(nome: String)
-    + venderProduto(idProduto: int, qtd: int): Produto
-    + listarProdutos(): List<Produto>
-    + calcularFaturamento(): BigDecimal
-}
-
 class LavaJato extends UnidadeNegocio {
     - capacidadeBoxes: int
     - boxesOcupados: int
@@ -163,44 +143,7 @@ class OrdemServico implements Vendavel {
     + concluir(): void
     + getDescricao(): String
     + getPreco(): BigDecimal
-    + getStatus(): StatusOrdemServico
-}
-
-' Estoque e produtos
-class Estoque {
-    - {static} CAPACIDADE_PADRAO: int = 100
-    - capacidadeMaxima: int
-    + Estoque(capacidadeMaxima: int)
-    + criarProduto(p: Produto): boolean
-    + atualizarProduto(id: int, preco: BigDecimal, qtd: int): boolean
-    + removerProduto(id: int): boolean
-    + buscarProduto(id: int): Produto
-    + baixarEstoque(id: int, qtd: int): boolean
-    + listarProdutos(): List<Produto>
-}
-
-abstract class Produto implements Vendavel {
-    # id: int
-    # nome: String
-    # preco: BigDecimal
-    # quantidade: int
-    + Produto(id: int, nome: String, preco: BigDecimal, quantidade: int)
-    + getDescricao(): String
-    + getPreco(): BigDecimal
-    + baixarUnidades(qtd: int): boolean
-    + {abstract} getCategoria(): String
-}
-
-class Alimento extends Produto {
-    - dataValidade: LocalDate
-    + getCategoria(): String
-    + getTipo(): TipoAlimento
-}
-
-class Bebida extends Produto {
-    - volumeMl: int
-    + getCategoria(): String
-    + getTipo(): TipoBebida
+    + getStatus(): StatusOrdem
 }
 
 ' Pessoas e veículos
@@ -252,7 +195,7 @@ class Pedido implements Bonificavel {
     + adicionarItem(item: Vendavel, quantidade: int): void
     + calcularValorCombustivel(): BigDecimal
     + calcularTotal(): BigDecimal
-    + temDireitoABonus(): boolean
+    + direitoBonus(): boolean
     + aplicarBonus(item: Vendavel): boolean
     + getId(): int
 }
@@ -273,15 +216,10 @@ PostoGasolina "1" *-- "0..*" Pedido : pedidos
 
 BombaCombustivel "0..*" --> "1" TipoCombustivel : combustivel
 
-LojaConveniencia "1" *-- "1" Estoque : estoque
-Estoque "1" o-- "0..*" Produto : produtos
-Alimento "0..*" --> "1" TipoAlimento : tipo
-Bebida "0..*" --> "1" TipoBebida : tipo
-
 LavaJato "1" *-- "0..*" OrdemServico : filaServicos
 OrdemServico "0..*" --> "1" Veiculo : veiculo
 OrdemServico "0..*" --> "1" TipoLavagem : servico
-OrdemServico "0..*" --> "1" StatusOrdemServico : status
+OrdemServico "0..*" --> "1" StatusOrdem : status
 
 Cliente "1" *-- "1..*" Veiculo : veiculos
 Veiculo "0..*" --> "1" PorteVeiculo : porte
