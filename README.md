@@ -4,12 +4,12 @@
 
 ### Objetivos
 
-- O sistema deve ser enxuto e capaz de atender às principais
-demandas de um posto de combustível.
+- O sistema deve ser **enxuto** e capaz de atender às **principais
+demandas** de um posto de combustível.
 
-- O sistema deve ser expansível, respeitando as regras SOLID.
+- O sistema deve ser expansível, respeitando as regras **SOLID**.
 
-- O sistema deve ter uma interface (TUI ou GUI).
+- O sistema deve ter uma interface `(TUI ou GUI)`.
 
 ### Características
 
@@ -25,31 +25,31 @@ e **eventuais produtos futuros de forma transparente** através de ItemPedido.
 abstrata Pessoa, especializando comportamentos distintos para Funcionario (matrícula, cargo, salário) e Cliente 
 (carteira de veículos e saldo de pontos de fidelidade).
 
-- Tipagem Segura: estados, categorias e tarifas fixas são protegidos por Enums (TipoCombustivel, PorteVeiculo, 
-TipoLavagem, StatusOrdem).
+- Tipagem Segura: estados, categorias e tarifas fixas são protegidos por **Enums** `(TipoCombustivel, PorteVeiculo, 
+TipoLavagem, StatusOrdem)`.
 
-- Rastreabilidade de Preços: A classe ItemPedido armazena o precoUnitarioRegistrado no momento da compra, 
-garantindo que alterações futuras nas tabelas de preço não distorçam o histórico financeiro de pedidos já encerrados.
+- Rastreabilidade de Preços: A classe `ItemPedido` armazena o `precoUnitarioRegistrado` no momento da compra, 
+garantindo que alterações futuras nas tabelas de preço não **distorçam o histórico financeiro de pedidos já encerrados**.
 
 ### Regras de negócio
 
-- Controle de Capacidade e Nível Crítico: Cada BombaCombustivel (que implementa Abastecivel) gerencia seu próprio volume atual, capacidade máxima e preço por litro dinâmico. O sistema monitora níveis críticos (nivelCritico()) para alertar sobre a necessidade de reposição e impedir abastecimentos acima do volume disponível.
+- Controle de Capacidade e Nível Crítico: Cada `BombaCombustivel` (que implementa `Abastecivel`) gerencia seu **próprio volume atual, capacidade máxima e preço por litro dinâmico**. O sistema monitora níveis críticos (`nivelCritico()`) para alertar sobre a **necessidade de reposição e impedir abastecimentos acima do volume disponível**.
 
-- Cálculo de Abastecimento: O valor financeiro do abastecimento é calculado multiplicando a litragem fornecida pelo preço vigente na bomba utilizada.
+- Cálculo de Abastecimento: O valor financeiro do abastecimento é calculado multiplicando a **litragem fornecida pelo preço vigente na bomba utilizada**.
 
 ### Módulo Lava-Jato
 
-- Precificação Dinâmica por Porte do Veículo: Cada Cliente pode cadastrar um ou mais Veiculos, classificados por PorteVeiculo (MOTO, HATCH, SEDAN, SUV_PICKUP). O valor final de uma OrdemServico é calculado aplicando o multiplicadorTarifa do porte do veículo sobre o precoBase do TipoLavagem escolhido.
+- Precificação Dinâmica por Porte do Veículo: Cada Cliente pode cadastrar um ou mais Veiculos, classificados por PorteVeiculo **(MOTO, HATCH, SEDAN, SUV_PICKUP)**. O valor final de uma `OrdemServico` é calculado aplicando o **multiplicadorTarifa do porte do veículo sobre o precoBase do TipoLavagem escolhido**.
 
-- Controle de Boxes e Fila (Queue): O LavaJato opera com uma capacidade máxima simultânea (capacidadeBoxes). Quando todos os boxes estão ocupados (boxesOcupados == capacidadeBoxes), novas ordens permanecem na fila com status AGUARDANDO até que uma lavagem em andamento (EM_EXECUCAO) seja finalizada (CONCLUIDA) e libere vaga.
+- Controle de Boxes e Fila (Queue): O LavaJato opera com uma capacidade máxima simultânea (`capacidadeBoxes`). Quando todos os boxes estão ocupados **(boxesOcupados == capacidadeBoxes)**, novas ordens permanecem na fila com status **AGUARDANDO** até que uma lavagem em andamento **(EM_EXECUCAO)** seja finalizada **(CONCLUIDA)** e libere vaga.
 
 ### Pontos adicionais
 
-- Comanda Única (Pedido): Um único Pedido vincula o Cliente e o Funcionario responsável, podendo consolidar tanto um abastecimento na pista quanto múltiplos serviços realizados no lava-jato.
+- Comanda Única (`Pedido`): Um único Pedido vincula o `Cliente` e o `Funcionario` responsável, podendo consolidar tanto um abastecimento na pista quanto **múltiplos serviços realizados no lava-jato**.
 
-- Programa de Pontos e Bonificação (Bonificavel): A cada abastecimento, o cliente acumula pontos de fidelidade proporcionalmente à litragem (PONTOS_POR_LITRO). Ao atingir os critérios de bonificação (direitoBonus()), o sistema permite aplicar um item Vendavel como bônus gratuito no pedido (aplicarBonus()), incentivando quem abastece no posto a utilizar os serviços do lava-jato.
+- Programa de Pontos e Bonificação (`Bonificavel`): A cada abastecimento, o cliente acumula pontos de fidelidade proporcionalmente à litragem **(PONTOS_POR_LITRO)**. Ao atingir os critérios de bonificação (`direitoBonus()`), o sistema permite aplicar um **item Vendavel como bônus gratuito no pedido (`aplicarBonus()`)**, incentivando quem abastece no posto a utilizar os serviços do lava-jato.
 
-- Relatórios Gerenciais: O sistema consolida o faturamento individual de cada UnidadeNegocio (calcularFaturamento()) e integra esses dados no relatório geral do posto (gerarRelatorioConsolidado()).
+- Relatórios Gerenciais: O sistema consolida o **faturamento individual** de cada `UnidadeNegocio` (`calcularFaturamento()`) e integra esses dados no relatório geral do posto (`gerarRelatorioConsolidado()`).
 
 
 ### Tecnologias 
