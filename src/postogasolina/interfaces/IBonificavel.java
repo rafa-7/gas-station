@@ -1,4 +1,4 @@
-package postogasolina.models;
+package postogasolina.interfaces;
 
 public interface IBonificavel 
 {

@@ -1,4 +1,5 @@
-package postogasolina.models;
+package postogasolina.interfaces;
+import postogasolina.enums.TipoCombustivel;
 
 public interface IAbastecivel
 {

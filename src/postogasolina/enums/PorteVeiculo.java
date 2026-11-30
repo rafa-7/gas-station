@@ -1,4 +1,4 @@
-package postogasolina.models;
+package postogasolina.enums;
 
 public enum PorteVeiculo 
 {
