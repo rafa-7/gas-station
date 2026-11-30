@@ -1,8 +1,8 @@
 package postogasolina.interfaces;
 
-public interface IBonificavel 
+public interface Bonificavel 
 {
     static int PONTOS_LITRO = 1;
     public boolean direitoBonus();
-    public boolean aplicarBonus(IVendavel item);
+    public boolean aplicarBonus(Vendavel item);
 }

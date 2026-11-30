@@ -1,7 +1,7 @@
 package postogasolina.interfaces;
 import postogasolina.enums.TipoCombustivel;
 
-public interface IAbastecivel
+public interface Abastecivel
 {
     public double abastecer(double litros);
     public double verificarVolume();

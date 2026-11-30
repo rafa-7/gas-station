@@ -1,6 +1,6 @@
 package postogasolina.interfaces;
 
-public interface IVendavel 
+public interface Vendavel 
 {
     public String getDescricao();
     public double getPreco();
