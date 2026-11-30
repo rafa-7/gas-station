@@ -26,14 +26,14 @@ skinparam enum {
 
 ' Interfaces
 interface Abastecivel {
-    + abastecer(litros: double): BigDecimal
+    + abastecer(litros: double): double
     + verificarVolume(): double
     + getTipoCombustivel(): TipoCombustivel
 }
 
 interface Vendavel {
     + getDescricao(): String
-    + getPreco(): BigDecimal
+    + getPreco(): double
 }
 
 interface Bonificavel {
@@ -70,9 +70,9 @@ enum TipoLavagem {
     HIGIENIZACAO_INTERNA
     POLIMENTO
     --
-    - precoBase: BigDecimal
+    - precoBase: double
     - duracaoMinutos: int
-    + getPrecoBase(): BigDecimal
+    + getPrecoBase(): double
     + getDuracaoMinutos(): int
 }
 
@@ -99,15 +99,15 @@ class PostoGasolina {
 class BombaCombustivel implements Abastecivel {
     - id: int {único}
     - {static} proximoId: int = 1
-    - precoPorLitro: BigDecimal
+    - precoPorLitro: double
     - volumeAtual: double
     - capacidadeMaxima: double
-    + BombaCombustivel(tipo: TipoCombustivel, preco: BigDecimal, capacidade: double)
-    + abastecer(litros: double): BigDecimal
+    + BombaCombustivel(tipo: TipoCombustivel, preco: double, capacidade: double)
+    + abastecer(litros: double): double
     + verificarVolume(): double
     + nivelCritico(): boolean
     + reporCombustivel(litros: double): void
-    + setPrecoPorLitro(novoPreco: BigDecimal): void
+    + setPrecoPorLitro(novoPreco: double): void
     + getTipoCombustivel(): TipoCombustivel
     + getId(): int
 }
@@ -119,7 +119,7 @@ abstract class UnidadeNegocio {
     + UnidadeNegocio(nome: String)
     + isAtivo(): boolean
     + setAtivo(ativo: boolean): void
-    + {abstract} calcularFaturamento(): BigDecimal
+    + {abstract} calcularFaturamento(): double
 }
 
 class LavaJato extends UnidadeNegocio {
@@ -130,7 +130,7 @@ class LavaJato extends UnidadeNegocio {
     + iniciarProximaLavagem(): OrdemServico
     + finalizarLavagem(idOrdem: int): void
     + getTamanhoFila(): int
-    + calcularFaturamento(): BigDecimal
+    + calcularFaturamento(): double
 }
 
 class OrdemServico implements Vendavel {
@@ -142,7 +142,7 @@ class OrdemServico implements Vendavel {
     + iniciar(): void
     + concluir(): void
     + getDescricao(): String
-    + getPreco(): BigDecimal
+    + getPreco(): double
     + getStatus(): StatusOrdem
 }
 
@@ -161,7 +161,7 @@ abstract class Pessoa {
 class Funcionario extends Pessoa {
     - matricula: int
     - cargo: String
-    - salario: BigDecimal
+    - salario: double
     + getMatricula(): int
     + getCargo(): String
 }
@@ -193,8 +193,8 @@ class Pedido implements Bonificavel {
     + Pedido(c: Cliente, f: Funcionario)
     + registrarAbastecimento(bomba: BombaCombustivel, litros: double): void
     + adicionarItem(item: Vendavel, quantidade: int): void
-    + calcularValorCombustivel(): BigDecimal
-    + calcularTotal(): BigDecimal
+    + calcularValorCombustivel(): double
+    + calcularTotal(): double
     + direitoBonus(): boolean
     + aplicarBonus(item: Vendavel): boolean
     + getId(): int
@@ -202,9 +202,9 @@ class Pedido implements Bonificavel {
 
 class ItemPedido {
     - quantidade: int
-    - precoUnitarioRegistrado: BigDecimal
+    - precoUnitarioRegistrado: double
     + ItemPedido(item: Vendavel, quantidade: int)
-    + calcularSubtotal(): BigDecimal
+    + calcularSubtotal(): double
 }
 
 ' Relacionamentos
