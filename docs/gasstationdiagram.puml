@@ -1,0 +1,234 @@
+@startuml Posto de Gasolina
+title Diagrama de Classes UML - Sistema de Gestão de Posto e Serviços Automotivos (Java)
+
+' Configurações visuais
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam class {
+    BackgroundColor #FFFDF5
+    BorderColor #555555
+    ArrowColor #333333
+}
+skinparam abstract {
+    BackgroundColor #EBF3FA
+    BorderColor #3B6E9C
+}
+skinparam interface {
+    BackgroundColor #E8F5E9
+    BorderColor #2E7D32
+}
+skinparam enum {
+    BackgroundColor #F3E5F5
+    BorderColor #6A1B9A
+}
+
+' Interfaces
+interface Abastecivel {
+    + abastecer(litros: double): double
+    + verificarVolume(): double
+    + getTipoCombustivel(): TipoCombustivel
+}
+
+interface Vendavel {
+    + getDescricao(): String
+    + getPreco(): double
+}
+
+interface Bonificavel {
+    + {static} PONTOS_POR_LITRO: int = 1
+    + direitoBonus(): boolean
+    + aplicarBonus(item: Vendavel): boolean
+}
+
+' Enums
+enum TipoCombustivel {
+    GASOLINA_COMUM
+    GASOLINA_ADITIVADA
+    ETANOL
+    DIESEL_S500
+    DIESEL_S10
+    --
+    - descricao: String
+    + getDescricao(): String
+}
+
+enum PorteVeiculo {
+    MOTO
+    HATCH
+    SEDAN
+    SUV_PICKUP
+    --
+    - multiplicadorTarifa: double
+    + getMultiplicadorTarifa(): double
+}
+
+enum TipoLavagem {
+    SIMPLES
+    COMPLETA
+    HIGIENIZACAO_INTERNA
+    POLIMENTO
+    --
+    - precoBase: double
+    - duracaoMinutos: int
+    + getPrecoBase(): double
+    + getDuracaoMinutos(): int
+}
+
+enum StatusOrdem {
+    AGUARDANDO
+    EM_EXECUCAO
+    CONCLUIDA
+    CANCELADA
+}
+
+' Núcleo do posto
+class PostoGasolina {
+    - nome: String
+    - cnpj: String
+    - endereco: String
+    + cadastrarCliente(c: Cliente): void
+    + contratarFuncionario(f: Funcionario): void
+    + adicionarUnidadeNegocio(u: UnidadeNegocio): void
+    + buscarBomba(id: int): BombaCombustivel
+    + registrarPedido(c: Cliente, f: Funcionario): Pedido
+    + gerarRelatorioConsolidado(): String
+}
+
+class BombaCombustivel implements Abastecivel {
+    - id: int {único}
+    - {static} proximoId: int = 1
+    - precoPorLitro: double
+    - volumeAtual: double
+    - capacidadeMaxima: double
+    + BombaCombustivel(tipo: TipoCombustivel, preco: double, capacidade: double)
+    + abastecer(litros: double): double
+    + verificarVolume(): double
+    + nivelCritico(): boolean
+    + reporCombustivel(litros: double): void
+    + setPrecoPorLitro(novoPreco: double): void
+    + getTipoCombustivel(): TipoCombustivel
+    + getId(): int
+}
+
+' Unidades de negócio (polimorfismo)
+abstract class UnidadeNegocio {
+    # nome: String
+    # ativo: boolean
+    + UnidadeNegocio(nome: String)
+    + isAtivo(): boolean
+    + setAtivo(ativo: boolean): void
+    + {abstract} calcularFaturamento(): double
+}
+
+class LavaJato extends UnidadeNegocio {
+    - capacidadeBoxes: int
+    - boxesOcupados: int
+    + LavaJato(nome: String, capacidadeBoxes: int)
+    + agendarLavagem(veiculo: Veiculo, tipo: TipoLavagem): OrdemServico
+    + iniciarProximaLavagem(): OrdemServico
+    + finalizarLavagem(idOrdem: int): void
+    + getTamanhoFila(): int
+    + calcularFaturamento(): double
+}
+
+class OrdemServico implements Vendavel {
+    - id: int {único}
+    - {static} proximoId: int = 1
+    - dataHoraEntrada: LocalDateTime
+    - dataHoraSaida: LocalDateTime
+    + OrdemServico(veiculo: Veiculo, tipo: TipoLavagem)
+    + iniciar(): void
+    + concluir(): void
+    + getDescricao(): String
+    + getPreco(): double
+    + getStatus(): StatusOrdem
+}
+
+' Pessoas e veículos
+abstract class Pessoa {
+    # nome: String
+    # cpf: String
+    # telefone: String
+    + Pessoa(nome: String, cpf: String)
+    + getNome(): String
+    + getCpf(): String
+    + setTelefone(telefone: String): void
+    + toString(): String
+}
+
+class Funcionario extends Pessoa {
+    - matricula: int
+    - cargo: String
+    - salario: double
+    + getMatricula(): int
+    + getCargo(): String
+}
+
+class Cliente extends Pessoa {
+    - pontosFidelidade: int
+    + adicionarPontos(pontos: int): void
+    + resgatarPontos(pontos: int): boolean
+    + adicionarVeiculo(v: Veiculo): void
+    + adicionarPedido(p: Pedido): void
+    + getPontosFidelidade(): int
+}
+
+class Veiculo {
+    - placa: String
+    - modelo: String
+    + Veiculo(placa: String, modelo: String, porte: PorteVeiculo)
+    + getPlaca(): String
+    + getModelo(): String
+    + getPorte(): PorteVeiculo
+}
+
+' Pedido e itens
+class Pedido implements Bonificavel {
+    - id: int {único}
+    - {static} proximoId: int = 1
+    - litrosAbastecidos: double
+    - dataCompra: LocalDateTime
+    + Pedido(c: Cliente, f: Funcionario)
+    + registrarAbastecimento(bomba: BombaCombustivel, litros: double): void
+    + adicionarItem(item: Vendavel, quantidade: int): void
+    + calcularValorCombustivel(): double
+    + calcularTotal(): double
+    + direitoBonus(): boolean
+    + aplicarBonus(item: Vendavel): boolean
+    + getId(): int
+}
+
+class ItemPedido {
+    - quantidade: int
+    - precoUnitarioRegistrado: double
+    + ItemPedido(item: Vendavel, quantidade: int)
+    + calcularSubtotal(): double
+}
+
+' Relacionamentos
+PostoGasolina "1" *-- "1..*" BombaCombustivel : bombas
+PostoGasolina "1" *-- "0..*" UnidadeNegocio : unidades
+PostoGasolina "1" o-- "1..*" Funcionario : funcionarios
+PostoGasolina "1" o-- "0..*" Cliente : clientes
+PostoGasolina "1" *-- "0..*" Pedido : pedidos
+
+BombaCombustivel "0..*" --> "1" TipoCombustivel : combustivel
+
+LavaJato "1" *-- "0..*" OrdemServico : filaServicos
+OrdemServico "0..*" --> "1" Veiculo : veiculo
+OrdemServico "0..*" --> "1" TipoLavagem : servico
+OrdemServico "0..*" --> "1" StatusOrdem : status
+
+Cliente "1" *-- "1..*" Veiculo : veiculos
+Veiculo "0..*" --> "1" PorteVeiculo : porte
+
+Cliente "1" -- "0..*" Pedido : realiza
+Funcionario "1" -- "0..*" Pedido : registra
+Pedido "1" *-- "0..*" ItemPedido : itens
+ItemPedido "0..*" --> "1" Vendavel : itemVendavel
+Pedido "0..*" --> "0..1" BombaCombustivel : bombaUtilizada
+Pedido "0..*" --> "0..1" Vendavel : «Bônus» bonus
+
+@enduml
