@@ -1,7 +1,8 @@
 package postogasolina;
 
 import postogasolina.models.*;
-import postogasolina.utils.*;
+import postogasolina.interfaces.*;
+import postogasolina.enums.*;
 
 public class Main
 {
