@@ -1,16 +1,19 @@
 package postogasolina.models.unidade;
 
-abstract class UnidadeNegocio
+public abstract class UnidadeNegocio
 {
-    public String nome;
-    public boolean ativo;
+    protected String nome;
+    protected boolean ativo;
 
-    public UnidadeNegocio (String nome)
+    public UnidadeNegocio(String nome)
     {
         this.nome = nome;
+        this.ativo = true;
     }
 
-    public boolean isAtivo () { return ativo; }
-    public void setAtivo (boolean ativo) {  }
-    abstract double calcularFaturamento ();
+    public String getNome() { return nome; }
+    public boolean isAtivo() { return ativo; }
+    public void setAtivo(boolean ativo) { this.ativo = ativo; }
+
+    public abstract double calcularFaturamento();
 }
