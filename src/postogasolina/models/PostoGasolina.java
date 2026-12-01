@@ -70,10 +70,11 @@ public class PostoGasolina
     public String gerarRelatorioConsolidado()
     {
         StringBuilder sb = new StringBuilder();
-        sb.append("========================================\n");
-        sb.append(" RELATÓRIO CONSOLIDADO - ").append(nome).append('\n');
-        sb.append(" CNPJ: ").append(cnpj).append(" | ").append(endereco).append('\n');
-        sb.append("========================================\n");
+        sb.append(".\n");
+        sb.append(". . \n");
+        sb.append(". . .\n");
+        sb.append("Relatório pronto - ").append(nome).append('\n');
+        sb.append("Cnpj: ").append(cnpj).append(" | ").append(endereco).append('\n');
 
         double totalCombustivel = 0.0;
         for (Pedido pedido : pedidos)
@@ -91,9 +92,11 @@ public class PostoGasolina
                     unidade.getNome(), unidade.isAtivo() ? "(ativa)  " : "(inativa)", faturamento));
         }
 
-        sb.append("----------------------------------------\n");
-        sb.append(String.format("FATURAMENTO TOTAL: R$ %.2f%n", totalCombustivel + totalUnidades));
-
+        sb.append(String.format("\nO faturamento total é de: R$ %.2f%n", totalCombustivel + totalUnidades));
+        sb.append(". . .\n");
+        sb.append(". . \n");
+        sb.append(".\n");
+        
         for (BombaCombustivel bomba : bombas)
             if (bomba.nivelCritico())
                 sb.append(String.format("[ALERTA] Bomba %d (%s) em nível crítico: %.1f L%n",

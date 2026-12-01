@@ -12,7 +12,6 @@ import postogasolina.models.pessoa.Funcionario;
 
 public class Pedido implements Bonificavel
 {
-    /** Pontos de fidelidade necessários para resgatar um bônus. */
     public static final int PONTOS_PARA_BONUS = 50;
 
     private static int proximoId = 1;
@@ -36,10 +35,6 @@ public class Pedido implements Bonificavel
         this.dataCompra = LocalDateTime.now();
     }
 
-    /**
-     * Abastece na bomba (limitado ao volume disponível), congela o valor
-     * com o preço vigente e credita pontos de fidelidade ao cliente.
-     */
     public void registrarAbastecimento(BombaCombustivel bomba, double litros)
     {
         double litrosFornecidos = bomba.abastecer(litros);
@@ -61,7 +56,6 @@ public class Pedido implements Bonificavel
 
     public double calcularValorCombustivel() { return valorCombustivel; }
 
-    /** Soma combustível e itens; o bônus é gratuito e não entra no total. */
     public double calcularTotal()
     {
         double total = valorCombustivel;

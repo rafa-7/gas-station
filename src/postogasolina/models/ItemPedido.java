@@ -7,7 +7,6 @@ public class ItemPedido
     private final Vendavel itemVendavel;
     private final int quantidade;
 
-    /** Preço congelado no momento da compra (rastreabilidade de preços). */
     private final double precoUnitarioRegistrado;
 
     public ItemPedido(Vendavel item, int quantidade)

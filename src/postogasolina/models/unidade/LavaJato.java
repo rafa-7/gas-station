@@ -19,7 +19,6 @@ public class LavaJato extends UnidadeNegocio
         this.capacidadeBoxes = capacidadeBoxes;
     }
 
-    /** Cria a ordem com status AGUARDANDO; ela entra na fila até haver box livre. */
     public OrdemServico agendarLavagem(Veiculo veiculo, TipoLavagem tipo)
     {
         OrdemServico ordem = new OrdemServico(veiculo, tipo);
@@ -27,7 +26,6 @@ public class LavaJato extends UnidadeNegocio
         return ordem;
     }
 
-    /** Inicia a próxima ordem AGUARDANDO se houver box livre; null caso contrário. */
     public OrdemServico iniciarProximaLavagem()
     {
         if (boxesOcupados >= capacidadeBoxes)

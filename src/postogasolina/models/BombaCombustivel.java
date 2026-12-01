@@ -23,10 +23,6 @@ public class BombaCombustivel implements Abastecivel
         this.volumeAtual = capacidade;
     }
 
-    /**
-     * Libera combustível da bomba, limitado ao volume disponível.
-     * @return os litros efetivamente abastecidos.
-     */
     @Override
     public double abastecer(double litros)
     {

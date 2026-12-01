@@ -54,7 +54,6 @@ public class OrdemServico implements Vendavel
         return "Lavagem " + servico + " - " + veiculo.getModelo() + " (" + veiculo.getPlaca() + ")";
     }
 
-    /** Preço base do serviço multiplicado pela tarifa do porte do veículo. */
     @Override
     public double getPreco()
     {
