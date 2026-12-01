@@ -119,8 +119,7 @@ public class Main
             ordemMoto.getDescricao(), bonusAplicado ? "sim, gratuito" : "não",
             cliente.getPontosFidelidade()
         );
-
-        // ---------- Fechamento do pedido ----------
+        
         System.out.printf("Total do pedido #%d: R$ %.2f%n", pedido.getId(), pedido.calcularTotal());
         System.out.printf("Combustível: R$ %.2f | Serviços: R$ %.2f | Bônus gratuito: %s%n%n",
             pedido.calcularValorCombustivel(),
