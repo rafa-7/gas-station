@@ -76,7 +76,7 @@ scripts/./run.sh
 scripts/./clear.sh
 ```
 
-### Estrtura
+### Estrutura
 
 ```structure
 ├── docs                        -> Toda a documentação (incluindo diagrama)
